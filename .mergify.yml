@@ -26,16 +26,13 @@ merge_protections:
       - base = b-ghdec
     success_conditions:
       - github-review-decision = APPROVED
-  - name: r-ghappr
-    if:
-      - base = b-ghappr
-    success_conditions:
-      - github-review-approved
   - name: r-nochg
     if:
       - base = b-nochg
     success_conditions:
-      - and: ["#approved-reviews-by >= 1", "#changes-requested-reviews-by = 0"]
+      - and:
+          - "#approved-reviews-by >= 1"
+          - "#changes-requested-reviews-by = 0"
   - name: r-neg
     if:
       - base = b-neg
